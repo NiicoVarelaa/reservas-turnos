@@ -35,6 +35,7 @@ const DashboardHome = lazy(() => import('@/pages/Dashboard/DashboardHome'))
 const SchedulePage = lazy(() => import('@/pages/Dashboard/SchedulePage'))
 const BookingsPage = lazy(() => import('@/pages/Dashboard/BookingsPage'))
 const ServicesPage = lazy(() => import('@/pages/Dashboard/ServicesPage'))
+const PurchasingHome = lazy(() => import('@/pages/Dashboard/Purchasing/PurchasingHome'))
 const BusinessSettingsPage = lazy(() => import('@/pages/Dashboard/BusinessSettingsPage'))
 const ProfilePage = lazy(() => import('@/pages/Dashboard/ProfilePage'))
 
@@ -82,6 +83,7 @@ function App() {
             <Route path="schedule" element={<SchedulePage />} />
             <Route path="bookings" element={<BookingsPage />} />
             <Route path="services" element={<ServicesPage />} />
+            <Route path="purchasing" element={<PurchasingHome />} />
             <Route path="settings/business" element={<BusinessSettingsPage />} />
             <Route path="profile" element={<ProfilePage />} />
           </Route>

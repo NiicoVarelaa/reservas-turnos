@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { ToastViewport } from '@/components/ui/toast'
 import InitialsAvatar from '@/components/ui/InitialsAvatar'
 import { Drawer, DrawerContent } from '@/components/ui/drawer'
+import Brand from '@/components/layout/Brand'
 import { cn } from '@/lib/utils'
 import {
   Calendar,
@@ -12,10 +13,11 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
-  X,
+  Package,
   Scissors,
   Settings,
   UserCircle,
+  X,
 } from 'lucide-react'
 
 const NAV_SECTIONS = [
@@ -26,6 +28,12 @@ const NAV_SECTIONS = [
       { path: '/dashboard/bookings', icon: Calendar, label: 'Reservas' },
       { path: '/dashboard/services', icon: Scissors, label: 'Servicios' },
       { path: '/dashboard/schedule', icon: Clock, label: 'Horarios' },
+    ],
+  },
+  {
+    label: 'Compras',
+    items: [
+      { path: '/dashboard/purchasing', icon: Package, label: 'Resumen' },
     ],
   },
   {
@@ -51,7 +59,7 @@ function SidebarNav({ onNavClick }) {
     <nav aria-label="Menú del panel" className="space-y-6">
       {NAV_SECTIONS.map((section) => (
         <div key={section.label}>
-          <p className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-[0.15em] text-muted-foreground/70">
+          <p className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground/70">
             {section.label}
           </p>
           <div className="space-y-1">
@@ -64,7 +72,7 @@ function SidebarNav({ onNavClick }) {
                   onClick={onNavClick}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'relative flex items-center gap-3 px-3 min-h-11 rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 group',
+                    'relative flex items-center gap-3 px-3 min-h-11 rounded-xl text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background group',
                     active
                       ? 'bg-primary/10 text-primary'
                       : 'text-muted-foreground hover:bg-accent hover:text-foreground'
@@ -73,7 +81,7 @@ function SidebarNav({ onNavClick }) {
                   {active && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-y-2 left-0 w-1 rounded-r-full bg-teal"
+                      className="absolute inset-y-2.5 left-0 w-1 rounded-r-full bg-teal"
                     />
                   )}
                   <item.icon
@@ -110,7 +118,7 @@ function UserSection() {
     : user?.email?.slice(0, 2).toUpperCase() || '?'
 
   return (
-    <div className="rounded-xl border bg-background p-3 space-y-3">
+    <div className="rounded-2xl border border-border/70 bg-background p-3 shadow-sm">
       <div className="flex items-center gap-3">
         <InitialsAvatar name={user?.full_name || user?.email} className="w-9 h-9 text-sm" />
         <div className="min-w-0 flex-1">
@@ -131,24 +139,11 @@ function UserSection() {
   )
 }
 
-function BrandBlock() {
-  return (
-    <Link to="/dashboard" className="flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1" aria-label="Smile Book — Dashboard">
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary">
-        <img src="/logo.png" alt="" className="h-6 w-6 object-contain" />
-      </span>
-      <span className="text-base font-bold tracking-tight">
-        Smile <span className="text-teal">Book</span>
-      </span>
-    </Link>
-  )
-}
-
 function MobileHeader({ onMenuToggle, isOpen }) {
   return (
-    <header className="lg:hidden border-b bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/60 sticky top-0 z-40">
+    <header className="lg:hidden border-b border-border/70 bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/60 sticky top-0 z-40">
       <div className="flex items-center justify-between px-4 py-3">
-        <BrandBlock />
+        <Brand to="/dashboard" ariaLabel="Smile Book — Dashboard" />
         <Button
           variant="ghost"
           size="icon"
@@ -168,8 +163,8 @@ function MobileSidebar({ open, onClose }) {
   return (
     <Drawer open={open} onOpenChange={(next) => { if (!next) onClose() }}>
       <DrawerContent side="left" className="w-72 max-w-none p-0">
-        <div className="flex items-center justify-between px-4 h-14 border-b shrink-0">
-          <BrandBlock />
+        <div className="flex items-center justify-between px-4 h-14 border-b border-border/70 shrink-0">
+          <Brand to="/dashboard" ariaLabel="Smile Book — Dashboard" />
         </div>
         <div className="flex flex-col h-[calc(100%-3.5rem)] p-4">
           <div className="flex-1 overflow-y-auto">
@@ -186,9 +181,9 @@ function MobileSidebar({ open, onClose }) {
 
 function DesktopSidebar() {
   return (
-    <aside className="hidden lg:flex lg:flex-col w-72 border-r bg-card min-h-screen sticky top-0 h-screen">
-      <div className="flex items-center px-6 h-16 border-b shrink-0">
-        <BrandBlock />
+    <aside className="hidden lg:flex lg:flex-col w-72 border-r border-border/70 bg-card min-h-screen sticky top-0 h-screen">
+      <div className="flex items-center px-6 h-16 border-b border-border/70 shrink-0">
+        <Brand to="/dashboard" ariaLabel="Smile Book — Dashboard" />
       </div>
 
       <div className="flex-1 flex flex-col overflow-y-auto py-5 px-3">

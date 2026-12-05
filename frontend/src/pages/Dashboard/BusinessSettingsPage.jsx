@@ -2,17 +2,28 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   AlertCircle,
+  Brain,
+  Briefcase,
   Building2,
   Check,
+  ClipboardList,
+  Dumbbell,
   ExternalLink,
   Eye,
   Globe,
+  GraduationCap,
   Loader2,
   MapPin,
   MessageCircle,
   Palette,
+  PawPrint,
   RefreshCw,
   Save,
+  Scale,
+  Scissors,
+  Smile,
+  Sparkles,
+  Stethoscope,
 } from 'lucide-react'
 import { useMyBusiness, useUpdateBusiness } from '@/hooks/useBusiness'
 import PageHeader from '@/components/dashboard/PageHeader'
@@ -35,17 +46,17 @@ import { cn } from '@/lib/utils'
 import { toast } from '@/hooks/use-toast'
 
 const CATEGORIES = [
-  { value: 'odontologia', label: 'Odontología', icon: '🦷' },
-  { value: 'medicina', label: 'Medicina', icon: '🏥' },
-  { value: 'belleza', label: 'Belleza y Estética', icon: '💅' },
-  { value: 'peluqueria', label: 'Peluquería', icon: '💇' },
-  { value: 'psicologia', label: 'Psicología', icon: '🧠' },
-  { value: 'veterinaria', label: 'Veterinaria', icon: '🐾' },
-  { value: 'fitness', label: 'Fitness y Deporte', icon: '💪' },
-  { value: 'educacion', label: 'Educación', icon: '📚' },
-  { value: 'legal', label: 'Legal', icon: '⚖️' },
-  { value: 'consultoria', label: 'Consultoría', icon: '💼' },
-  { value: 'general', label: 'Otro', icon: '📋' },
+  { value: 'odontologia', label: 'Odontología', icon: Smile },
+  { value: 'medicina', label: 'Medicina', icon: Stethoscope },
+  { value: 'belleza', label: 'Belleza y Estética', icon: Sparkles },
+  { value: 'peluqueria', label: 'Peluquería', icon: Scissors },
+  { value: 'psicologia', label: 'Psicología', icon: Brain },
+  { value: 'veterinaria', label: 'Veterinaria', icon: PawPrint },
+  { value: 'fitness', label: 'Fitness y Deporte', icon: Dumbbell },
+  { value: 'educacion', label: 'Educación', icon: GraduationCap },
+  { value: 'legal', label: 'Legal', icon: Scale },
+  { value: 'consultoria', label: 'Consultoría', icon: Briefcase },
+  { value: 'general', label: 'Otro', icon: ClipboardList },
 ]
 
 const CURRENCIES = ['ARS', 'USD', 'EUR', 'BRL', 'CLP', 'MXN', 'UYU', 'COP', 'PEN']
@@ -181,6 +192,7 @@ export default function BusinessSettingsPage() {
 
   const publicLink = `${window.location.origin}/book`
   const selectedCategory = CATEGORIES.find((category) => category.value === form.category)
+  const SelectedCategoryIcon = selectedCategory?.icon
 
   return (
     <div>
@@ -302,9 +314,12 @@ export default function BusinessSettingsPage() {
                         <SelectValue placeholder="Seleccioná un rubro" />
                       </SelectTrigger>
                       <SelectContent>
-                        {CATEGORIES.map((category) => (
-                          <SelectItem key={category.value} value={category.value}>
-                            {category.icon} {category.label}
+                        {CATEGORIES.map(({ value, label, icon: Icon }) => (
+                          <SelectItem key={value} value={value}>
+                            <span className="flex items-center gap-2">
+                              <Icon className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+                              {label}
+                            </span>
                           </SelectItem>
                         ))}
                       </SelectContent>
@@ -517,8 +532,15 @@ export default function BusinessSettingsPage() {
                       {form.tagline || 'Tu descripción corta'}
                     </p>
 
-                    <Badge variant="secondary" className="mt-2">
-                      {selectedCategory ? `${selectedCategory.icon} ${selectedCategory.label}` : 'Otro'}
+                    <Badge variant="secondary" className="mt-2 gap-1.5">
+                      {SelectedCategoryIcon ? (
+                        <>
+                          <SelectedCategoryIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                          {selectedCategory.label}
+                        </>
+                      ) : (
+                        'Otro'
+                      )}
                     </Badge>
 
                     <p className="mt-3 line-clamp-3 text-xs leading-relaxed text-muted-foreground">

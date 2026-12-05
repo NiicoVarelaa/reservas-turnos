@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
+import Brand from '@/components/layout/Brand'
 import { useAuthUser, useIsAuthenticated, useLogout } from '@/hooks/useAuth'
 import {
   Calendar,
@@ -141,14 +142,7 @@ export default function Header({ navLinks, showLogin = true }) {
         )}
       >
         {/* Brand */}
-        <Link to="/" className="flex items-center gap-2.5 shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" aria-label="Smile Book — Inicio">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary">
-            <img src="/logo.png" alt="" className="h-6 w-6 object-contain" />
-          </span>
-          <span className="text-base font-bold tracking-tight">
-            Smile <span className="text-teal">Book</span>
-          </span>
-        </Link>
+        <Brand to="/" ariaLabel="Smile Book — Inicio" className="shrink-0" />
 
         {/* Desktop nav */}
         <nav aria-label="Principal" className="hidden md:flex items-center gap-1">

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { Textarea } from '@/components/ui/textarea'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import Reveal from '@/components/ui/Reveal'
@@ -300,7 +301,7 @@ export default function ContactPage() {
 
                   <div className="space-y-2">
                     <Label htmlFor="contact-message">Mensaje *</Label>
-                    <textarea
+                    <Textarea
                       id="contact-message"
                       name="message"
                       rows={5}
@@ -310,7 +311,7 @@ export default function ContactPage() {
                       aria-invalid={Boolean(errors.message)}
                       aria-describedby={errors.message ? 'contact-message-error' : undefined}
                       className={cn(
-                        'flex min-h-[130px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring md:text-sm',
+                        'min-h-[130px]',
                         errors.message && 'border-destructive focus-visible:ring-destructive'
                       )}
                     />

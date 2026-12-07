@@ -26,6 +26,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { cn, formatCurrency, getStatusBadge } from '@/lib/utils'
+import { getBusinessCategoryLabel } from '@/lib/businessCategories'
 import {
   formatLongDate,
   formatTime,
@@ -35,20 +36,6 @@ import {
   resolveCurrency,
 } from '@/lib/format'
 import { toast } from '@/hooks/use-toast'
-
-const CATEGORY_LABELS = {
-  odontologia: 'Odontología',
-  medicina: 'Medicina',
-  belleza: 'Belleza y estética',
-  peluqueria: 'Peluquería',
-  psicologia: 'Psicología',
-  veterinaria: 'Veterinaria',
-  fitness: 'Fitness y deporte',
-  educacion: 'Educación',
-  legal: 'Legal',
-  consultoria: 'Consultoría',
-  general: 'Otro',
-}
 
 const QUICK_LINKS = [
   {
@@ -377,8 +364,7 @@ export default function DashboardHome() {
                         <p className="truncate text-sm font-semibold">{business.name}</p>
                         <p className="truncate text-xs text-muted-foreground">
                           {business.tagline ||
-                            CATEGORY_LABELS[business.category] ||
-                            'Tu negocio'}
+                            getBusinessCategoryLabel(business.category, 'Tu negocio')}
                         </p>
                       </div>
                     </div>

@@ -2,28 +2,17 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   AlertCircle,
-  Brain,
-  Briefcase,
   Building2,
   Check,
-  ClipboardList,
-  Dumbbell,
   ExternalLink,
   Eye,
   Globe,
-  GraduationCap,
   Loader2,
   MapPin,
   MessageCircle,
   Palette,
-  PawPrint,
   RefreshCw,
   Save,
-  Scale,
-  Scissors,
-  Smile,
-  Sparkles,
-  Stethoscope,
 } from 'lucide-react'
 import { useMyBusiness, useUpdateBusiness } from '@/hooks/useBusiness'
 import PageHeader from '@/components/dashboard/PageHeader'
@@ -43,21 +32,8 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { cn } from '@/lib/utils'
+import { BUSINESS_CATEGORIES, getBusinessCategory } from '@/lib/businessCategories'
 import { toast } from '@/hooks/use-toast'
-
-const CATEGORIES = [
-  { value: 'odontologia', label: 'Odontología', icon: Smile },
-  { value: 'medicina', label: 'Medicina', icon: Stethoscope },
-  { value: 'belleza', label: 'Belleza y Estética', icon: Sparkles },
-  { value: 'peluqueria', label: 'Peluquería', icon: Scissors },
-  { value: 'psicologia', label: 'Psicología', icon: Brain },
-  { value: 'veterinaria', label: 'Veterinaria', icon: PawPrint },
-  { value: 'fitness', label: 'Fitness y Deporte', icon: Dumbbell },
-  { value: 'educacion', label: 'Educación', icon: GraduationCap },
-  { value: 'legal', label: 'Legal', icon: Scale },
-  { value: 'consultoria', label: 'Consultoría', icon: Briefcase },
-  { value: 'general', label: 'Otro', icon: ClipboardList },
-]
 
 const CURRENCIES = ['ARS', 'USD', 'EUR', 'BRL', 'CLP', 'MXN', 'UYU', 'COP', 'PEN']
 const PHONE_PATTERN = /^\+?[1-9]\d{6,14}$/
@@ -76,9 +52,6 @@ const EMPTY_FORM = {
   currency: 'ARS',
   slug: '',
 }
-
-const categoryLabel = (value) =>
-  CATEGORIES.find((category) => category.value === value)?.label || 'Otro'
 
 export default function BusinessSettingsPage() {
   const { data: business, loading, isError, error, refetch } = useMyBusiness()
@@ -191,7 +164,7 @@ export default function BusinessSettingsPage() {
   }
 
   const publicLink = `${window.location.origin}/book`
-  const selectedCategory = CATEGORIES.find((category) => category.value === form.category)
+  const selectedCategory = getBusinessCategory(form.category)
   const SelectedCategoryIcon = selectedCategory?.icon
 
   return (
@@ -314,7 +287,7 @@ export default function BusinessSettingsPage() {
                         <SelectValue placeholder="Seleccioná un rubro" />
                       </SelectTrigger>
                       <SelectContent>
-                        {CATEGORIES.map(({ value, label, icon: Icon }) => (
+                        {BUSINESS_CATEGORIES.map(({ value, label, icon: Icon }) => (
                           <SelectItem key={value} value={value}>
                             <span className="flex items-center gap-2">
                               <Icon className="h-4 w-4 text-muted-foreground" aria-hidden="true" />

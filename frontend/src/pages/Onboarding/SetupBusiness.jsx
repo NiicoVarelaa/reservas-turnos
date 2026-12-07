@@ -13,21 +13,8 @@ import {
 } from '@/components/ui/select'
 import OnboardingLayout, { OnboardingErrorMessage } from '@/components/onboarding/OnboardingLayout'
 import { cn } from '@/lib/utils'
+import { BUSINESS_CATEGORIES } from '@/lib/businessCategories'
 import { ArrowRight, Loader2 } from 'lucide-react'
-
-const CATEGORIES = [
-  { value: 'odontologia', label: 'Odontología', icon: '🦷' },
-  { value: 'medicina', label: 'Medicina', icon: '🏥' },
-  { value: 'belleza', label: 'Belleza y Estética', icon: '💅' },
-  { value: 'peluqueria', label: 'Peluquería', icon: '💇' },
-  { value: 'psicologia', label: 'Psicología', icon: '🧠' },
-  { value: 'veterinaria', label: 'Veterinaria', icon: '🐾' },
-  { value: 'fitness', label: 'Fitness y Deporte', icon: '💪' },
-  { value: 'educacion', label: 'Educación', icon: '📚' },
-  { value: 'legal', label: 'Legal', icon: '⚖️' },
-  { value: 'consultoria', label: 'Consultoría', icon: '💼' },
-  { value: 'general', label: 'Otro', icon: '📋' },
-]
 
 const CURRENCIES = [
   { value: 'ARS', label: 'Peso argentino (ARS)' },
@@ -196,13 +183,13 @@ export default function SetupBusiness() {
             role="group"
             aria-label="Rubro del negocio"
           >
-            {CATEGORIES.map((category) => {
-              const selected = formData.category === category.value
+            {BUSINESS_CATEGORIES.map(({ value, label, icon: Icon }) => {
+              const selected = formData.category === value
               return (
                 <button
-                  key={category.value}
+                  key={value}
                   type="button"
-                  onClick={() => setFormData((previous) => ({ ...previous, category: category.value }))}
+                  onClick={() => setFormData((previous) => ({ ...previous, category: value }))}
                   aria-pressed={selected}
                   className={cn(
                     'flex items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
@@ -211,10 +198,8 @@ export default function SetupBusiness() {
                       : 'border-border bg-background text-muted-foreground hover:border-primary/20 hover:bg-muted/40'
                   )}
                 >
-                  <span aria-hidden="true" className="text-base">
-                    {category.icon}
-                  </span>
-                  <span className="text-[13px] leading-snug">{category.label}</span>
+                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span className="text-[13px] leading-snug">{label}</span>
                 </button>
               )
             })}
